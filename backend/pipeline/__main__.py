@@ -1,4 +1,4 @@
-"""python -m pipeline build [--refresh] | validate DIR"""
+"""python -m pipeline build [--refresh] [--adjust-rolls] [--out DIR] | validate DIR"""
 import argparse
 import json
 import shutil
@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
 
-from . import calc, events, prices
+from . import calc, events, prices, rolls
 from .config import (ASSETS, CATEGORIES, DATA, EVENT_TYPES, HORIZONS, LAGS, PATH_FROM, PATH_TO, WINDOWS)
 from .validate import validate
 
@@ -18,12 +18,21 @@ def dump(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False, ensure_ascii=False), encoding="utf-8")
 
 
-def build(refresh: bool) -> int:
+def build(refresh: bool, adjust_rolls: bool = False, out: Path = DATA) -> int:
+    # Publishing deletes stale .json files, so only write to a new folder or a previous build.
+    if out.exists() and any(f.name != ".gitkeep" for f in out.iterdir()) and not (out / "meta.json").exists():
+        print(f"{out} has other files in it; choose an empty folder", file=sys.stderr)
+        return 1
     excl = prices.load_exclusions()
     closes = {a.symbol: prices.clean(a, prices.fetch(a, refresh), excl.get(a.symbol, ())) for a in ASSETS}
     rtypes = {a.symbol: a.return_type for a in ASSETS}
     evs = events.load()
-    ret = calc.return_frame(closes, rtypes)
+    # Published prices stay as quoted; only the statistics use the adjusted series.
+    basis = {s: rolls.adjust(c, s) if s in rolls.RULES else c for s, c in closes.items()} if adjust_rolls else closes
+    returns = {s: calc.daily_returns(c, rtypes[s]) for s, c in basis.items()}
+    if adjust_rolls:
+        returns = {s: r.mask(rolls.roll_mask(s, r.index)) for s, r in returns.items()}
+    ret = calc.return_frame(returns)
 
     # Built beside data/ and moved in once valid, so readers never see a partial set.
     tmp = Path(tempfile.mkdtemp(prefix=".build-", dir=DATA.parent / "backend"))
@@ -37,7 +46,7 @@ def build(refresh: bool) -> int:
             dump(tmp / "rolling" / f"{a}__{b}.json", calc.rolling_pair(ret, a, b))
         dump(tmp / "leadlag.json", calc.leadlag(ret))
         dump(tmp / "events.json", {"events": evs})
-        movers = {s: calc.Mover(c, rtypes[s]) for s, c in closes.items()}
+        movers = {s: calc.Mover(c, rtypes[s]) for s, c in basis.items()}
         dump(tmp / "event_studies.json", {"types": {
             t: calc.event_study(movers, [e["date"] for e in evs if e["type"] == t]) for t, _, _ in EVENT_TYPES}})
         dump(tmp / "meta.json", {
@@ -57,7 +66,7 @@ def build(refresh: bool) -> int:
         if problems:
             print("Build is invalid; data/ was not changed:", *problems[:30], sep="\n  ", file=sys.stderr)
             return 1
-        publish(tmp, DATA)
+        publish(tmp, out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -90,11 +99,14 @@ def main() -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="compute everything and write ../data")
     b.add_argument("--refresh", action="store_true", help="download prices again instead of using the cache")
+    b.add_argument("--adjust-rolls", action="store_true",
+                   help="leave futures contract switches out of the statistics (not in the current contract)")
+    b.add_argument("--out", type=Path, default=DATA, help="write somewhere other than ../data")
     v = sub.add_parser("validate", help="check a directory against CONTRACT.md")
     v.add_argument("dir", type=Path)
     args = p.parse_args()
     if args.cmd == "build":
-        return build(args.refresh)
+        return build(args.refresh, args.adjust_rolls, args.out)
     problems = validate(args.dir)
     print(*(problems or ["valid"]), sep="\n")
     return 1 if problems else 0

@@ -29,9 +29,9 @@ def daily_returns(close: pd.Series, return_type: str) -> pd.Series:
     return r.mask(gap_steps(close.index))
 
 
-def return_frame(closes: dict[str, pd.Series], rtypes: dict[str, str]) -> pd.DataFrame:
+def return_frame(returns: dict[str, pd.Series]) -> pd.DataFrame:
     """Returns on one shared calendar: every day on which any asset has a return."""
-    return pd.concat({s: daily_returns(c, rtypes[s]) for s, c in closes.items()}, axis=1).sort_index().dropna(how="all")
+    return pd.concat(returns, axis=1).sort_index().dropna(how="all")
 
 
 def corr_matrix(ret: pd.DataFrame) -> list[list[float | None]]:
