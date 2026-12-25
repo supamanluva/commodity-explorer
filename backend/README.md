@@ -40,3 +40,12 @@ A build is assembled in a temporary folder and only moved into `data/` if it val
 - **Events overlap.** Several Fed changes, conflicts and OPEC cuts fall within 30 trading days
   of each other, so their windows are not independent.
 - **Weekend and after-hours news** is measured at the next close.
+
+## Event selection
+
+Conflict and OPEC dates are a judgement call on what counts as major. Conflict events within
+five trading days of an earlier step in the same war are left out, so one price move is not
+counted twice. Of the 2026 Iran war this removed the Ras Laffan strikes (2 March), the Hormuz
+shipping halt (3 March) and the naval blockades (13 April, 14 July). The 2026 dates rest on one
+Wikipedia article about a recent war and may be revised. OPEC extensions of existing cuts and
+the 100 kb/d cut of September 2022 are not included.

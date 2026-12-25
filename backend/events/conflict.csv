@@ -1,0 +1,19 @@
+type,date,label,source
+conflict,2001-09-11,September 11 attacks on the United States,https://en.wikipedia.org/wiki/September_11_attacks
+conflict,2001-10-07,US-led invasion of Afghanistan begins,https://en.wikipedia.org/wiki/United_States_invasion_of_Afghanistan
+conflict,2003-03-20,US-led invasion of Iraq begins,https://en.wikipedia.org/wiki/2003_invasion_of_Iraq
+conflict,2006-07-12,2006 Lebanon War begins,https://en.wikipedia.org/wiki/2006_Lebanon_War
+conflict,2008-08-08,Russia launches full-scale invasion of Georgia,https://en.wikipedia.org/wiki/Russo-Georgian_War
+conflict,2011-03-19,Coalition begins military intervention in Libya,https://en.wikipedia.org/wiki/2011_military_intervention_in_Libya
+conflict,2014-02-27,Russian forces begin seizing sites in Crimea,https://en.wikipedia.org/wiki/Annexation_of_Crimea_by_the_Russian_Federation
+conflict,2019-09-14,Drone attack on Saudi Abqaiq and Khurais oil facilities,https://en.wikipedia.org/wiki/Abqaiq%E2%80%93Khurais_attack
+conflict,2020-01-03,US drone strike kills Qasem Soleimani in Baghdad,https://en.wikipedia.org/wiki/Assassination_of_Qasem_Soleimani
+conflict,2022-02-24,Russia launches full-scale invasion of Ukraine,https://en.wikipedia.org/wiki/Russian_invasion_of_Ukraine
+conflict,2023-10-07,Hamas-led attack on Israel,https://en.wikipedia.org/wiki/October_7_attacks
+conflict,2024-04-13,Iran launches direct missile and drone attack on Israel,https://en.wikipedia.org/wiki/April_2024_Iranian_strikes_on_Israel
+conflict,2025-06-13,Israel begins strikes on Iran,https://en.wikipedia.org/wiki/Twelve-Day_War
+conflict,2025-06-22,US strikes Iranian nuclear sites,https://en.wikipedia.org/wiki/United_States_strikes_on_Iranian_nuclear_sites
+conflict,2026-02-28,US and Israel begin war on Iran,https://en.wikipedia.org/wiki/2026_Iran_war
+conflict,2026-03-18,Israel strikes Iran's South Pars gas field,https://en.wikipedia.org/wiki/2026_Iran_war
+conflict,2026-04-07,US forces strike Kharg Island,https://en.wikipedia.org/wiki/2026_Iran_war
+conflict,2026-07-08,Ceasefire collapses as Iran attacks ships in the Strait of Hormuz,https://en.wikipedia.org/wiki/2026_Iran_war
