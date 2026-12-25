@@ -68,3 +68,9 @@ Crash, inflation and China events follow fixed rules in `pipeline/event_rules.py
 the other assets that day and afterwards. P-values slide the shock days along the calendar, which
 keeps clusters such as 2008 and 2020 together. Only daily closes are used, so overnight moves are
 not separated out.
+
+## Publishing
+
+`./publish.sh` builds the last commit and replaces the `gh-pages` branch, which GitHub Pages serves
+at https://supamanluva.github.io/commodity-explorer/. The site does not update by itself: rebuild
+the data, commit, then publish.
