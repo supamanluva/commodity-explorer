@@ -25,6 +25,7 @@ def build(refresh: bool, out: Path = DATA) -> int:
         return 1
     excl = prices.load_exclusions()
     closes = {a.symbol: prices.clean(a, prices.fetch(a, refresh), excl.get(a.symbol, ())) for a in ASSETS}
+    prices.check_history(closes, out)
     rtypes = {a.symbol: a.return_type for a in ASSETS}
     evs = events.load()
     # Published prices stay as quoted; only the statistics use the adjusted series.

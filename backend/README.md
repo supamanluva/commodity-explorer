@@ -72,5 +72,12 @@ not separated out.
 ## Publishing
 
 `./publish.sh` builds the last commit and replaces the `gh-pages` branch, which GitHub Pages serves
-at https://supamanluva.github.io/commodity-explorer/. The site does not update by itself: rebuild
-the data, commit, then publish.
+at https://supamanluva.github.io/commodity-explorer/.
+
+`.github/workflows/update-site.yml` does this automatically early in the morning (UTC) after each
+trading day: it downloads new prices and the rule-based events, rebuilds, validates, tests and
+publishes. If any step fails, the site keeps its previous version. The new data is not committed
+to `main`, because about 10 MB would change every day; `data/` there is a snapshot.
+
+Fed, conflict and OPEC events are not updated automatically. Edit `events/fed.csv`,
+`events/conflict.csv` or `events/opec.csv` and push; the next run includes them.

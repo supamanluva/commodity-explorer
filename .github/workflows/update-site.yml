@@ -1,0 +1,50 @@
+name: Update site
+
+on:
+  schedule:
+    - cron: "20 5 * * 2-6"   # 05:20 UTC Tuesday to Saturday: once after each trading day
+  workflow_dispatch:
+
+permissions:
+  contents: write   # push the gh-pages branch
+  actions: write    # keep the schedule enabled, see the last step
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install uv
+        run: pipx install uv
+      - name: Test
+        working-directory: backend
+        run: uv run pytest -q
+      - name: Update crash, inflation and China events
+        working-directory: backend
+        # If a source is down, the committed lists are used.
+        run: uv run python -m pipeline events || echo "::warning::Event lists were not fully updated"
+      - name: Build data
+        working-directory: backend
+        run: uv run python -m pipeline build --refresh
+      - name: Publish
+        run: |
+          git config user.name "commodity-explorer-bot"
+          git config user.email "actions@users.noreply.github.com"
+          gh auth setup-git
+          git add backend/events data
+          git commit -q -m "data: $(date -u +%F)"   # stays on this runner; publish.sh builds from it
+          ./backend/publish.sh
+      - name: Keep the schedule enabled
+        # GitHub pauses schedules in repositories without commits for 60 days.
+        if: always()
+        run: gh workflow enable update-site.yml --repo "$GITHUB_REPOSITORY"
