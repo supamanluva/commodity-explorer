@@ -25,3 +25,16 @@ No change is needed for the site to work. Points for the user to decide or the f
    Caveats: switch days are inferred from expiry rules, not supplied by the data source. The
    Brent rule is the least certain (the day after also shows large moves). The WTI figures lean
    on April 2020, when the expiring contract collapsed. Metals are not adjusted.
+5. **Big moves (`shocks/`), added at the user's request 2026-12-25.** Main finding, worth stating on
+   the page: links are strong on the same day and vanish afterwards. One-off check: take the
+   largest 2% of days per asset and direction, measure every other asset in 2000-2013, and see
+   whether the direction (relative to average) was the same from 2014 on.
+
+   | | Same direction later | Of those with p < 0.05 early |
+   |---|---|---|
+   | Same day | 400 of 456 (88%) | 352 of 392 (90%) |
+   | 1 day after | 238 of 469 (51%) | 23 of 46 (50%) |
+   | 5 days after | 226 of 469 (48%) | 10 of 31 (32%) |
+   | 30 days after | 222 of 468 (47%) | 13 of 44 (30%) |
+
+   50% is a coin flip. The site must not present `after` as something to trade on.

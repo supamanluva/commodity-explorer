@@ -136,4 +136,31 @@ def validate(root: Path) -> list[str]:
                 need(a["path"]["offsets"] == offsets, f"{w}: wrong offsets")
                 if need(len(a["path"]["mean"]) == len(offsets), f"{w}: path length differs"):
                     need(a["path"]["mean"][offsets.index(0)] == 0, f"{w}: path is not 0 at offset 0")
+
+    need({f.stem for f in (root / "shocks").glob("*.json")} == set(syms), "shocks/: files do not match the asset list")
+    stat = ["mean", "median", "share_up", "n", "p_value", "baseline_mean", "baseline_share_up"]
+    for s in syms:
+        f = load(f"shocks/{s}.json")
+        if not (f and keys(f, ["symbol", "periods", "levels"], f"shocks/{s}")):
+            continue
+        need(f["symbol"] == s, f"shocks/{s}: wrong symbol")
+        for lv in f["levels"]:
+            keys(lv, ["id", "up", "down"], f"shocks/{s}")
+            for side in ("up", "down"):
+                d, w = lv[side], f"shocks/{s}[{lv['id']}][{side}]"
+                if d is None or not keys(d, ["threshold", "n", "dates", "responses"], w):
+                    continue
+                need(d["n"] == len(d["dates"]), f"{w}: n differs from dates")
+                dates_ok(d["dates"], w)
+                need(set(d["responses"]) <= set(syms) - {s}, f"{w}: unknown asset")
+                for o, r in d["responses"].items():
+                    if not keys(r, ["same_day", "by_period", "after"], f"{w}[{o}]"):
+                        continue
+                    need(set(r["after"]) == set(horizons), f"{w}[{o}]: wrong horizons")
+                    need(len(r["by_period"]) == len(f["periods"]), f"{w}[{o}]: by_period length differs")
+                    for x in (r["same_day"], *r["after"].values()):
+                        if keys(x, stat, f"{w}[{o}]"):
+                            need(0 <= x["n"] <= d["n"], f"{w}[{o}]: n out of range")
+                            need(all(x[k] is None or 0 <= x[k] <= 1 for k in ("share_up", "p_value", "baseline_share_up")),
+                                 f"{w}[{o}]: share or p_value out of range")
     return errs

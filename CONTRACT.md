@@ -216,3 +216,50 @@ What each asset did on average around each type of event.
 - `path.offsets` lists every integer from `meta.path_offsets.from` to `.to`. `path.mean[k]`
   is the average move from offset `0` to `offsets[k]`, so it is `0.0` at offset `0`.
 - An asset is left out of a type when it has data for fewer than 5 events.
+
+### `shocks/{SYMBOL}.json`
+
+"When this asset makes a big daily move, what do the others do?" One file per asset; load it
+only when that asset is chosen.
+
+```json
+{
+  "symbol": "WTI",
+  "periods": ["2000-2008", "2009-2017", "2018-now"],
+  "levels": [
+    {
+      "id": "3",
+      "up": {
+        "threshold": 3.0,
+        "n": 640,
+        "dates": ["2000-09-05", "..."],
+        "responses": {
+          "GOLD": {
+            "same_day": { "mean": 0.2, "median": 0.1, "share_up": 0.56, "n": 638, "p_value": 0.01,
+                          "baseline_mean": 0.05, "baseline_share_up": 0.52 },
+            "by_period": [{ "mean": 0.2, "share_up": 0.55, "n": 210 }, null, null],
+            "after": { "1": {}, "5": {}, "30": {} }
+          }
+        }
+      },
+      "down": null
+    }
+  ]
+}
+```
+
+- `levels[].id`: `"3"` and `"5"` are moves of at least 3% and 5%. `"rare"` is the largest 1% of
+  the asset's own days in that direction; its size is in `threshold`. Assets with
+  `return_type: "diff"` only have `"rare"`.
+- `threshold` is a positive size, also for `down`. `up` or `down` is `null` when there were fewer
+  than 10 such days. An asset is left out of `responses` when it has fewer than 10 of them.
+- `same_day`: the other asset's move on the shock day itself. This shows moving together; it
+  can not be used to predict.
+- `after[h]`: the move from the **close of the shock day** to `h` trading days later (`h` from
+  `meta.horizons`), with the same fields as `same_day`.
+- `by_period`: the same-day result split by `periods`, in order; `null` when a period has fewer
+  than 5 cases. Shows whether a link is stable.
+- `p_value`: how often sliding the shock days along the calendar gives a result at least this
+  far from average. There are thousands of combinations, so about 5% fall below 0.05 by chance.
+- Moves are close to close, so an overnight move is part of the next day's figure.
+- Any field in these statistics can be `null` when `n` is 0.

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
 
-from . import calc, event_rules, events, prices, rolls
+from . import calc, event_rules, events, prices, rolls, shocks
 from .config import (ASSETS, CATEGORIES, DATA, EVENT_TYPES, HORIZONS, LAGS, PATH_FROM, PATH_TO, WINDOWS)
 from .validate import validate
 
@@ -47,6 +47,8 @@ def build(refresh: bool, out: Path = DATA) -> int:
         movers = {s: calc.Mover(c, rtypes[s]) for s, c in basis.items()}
         dump(tmp / "event_studies.json", {"types": {
             t: calc.event_study(movers, [e["date"] for e in evs if e["type"] == t]) for t, _, _ in EVENT_TYPES}})
+        for s, obj in shocks.all_files(ret, movers, rtypes).items():
+            dump(tmp / "shocks" / f"{s}.json", obj)
         dump(tmp / "meta.json", {
             "schema_version": 1,
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

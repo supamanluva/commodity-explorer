@@ -61,3 +61,10 @@ Crash, inflation and China events follow fixed rules in `pipeline/event_rules.py
 - **China:** the central bank announces a change in reserve requirements or benchmark rates; steps
   within 7 days are merged. Dates come from Eastmoney's table. September 2024 is moved to the 24th,
   when it was announced. Fiscal packages, such as November 2008, and other tools are not included.
+
+## Big moves
+
+`pipeline/shocks.py` takes every day an asset moved 3%, 5% or by its own rarest 1%, and measures
+the other assets that day and afterwards. P-values slide the shock days along the calendar, which
+keeps clusters such as 2008 and 2020 together. Only daily closes are used, so overnight moves are
+not separated out.
