@@ -6,7 +6,6 @@ Downloads daily prices, computes the statistics in `../CONTRACT.md`, writes `../
 cd backend
 uv run python -m pipeline build             # uses cached downloads if present
 uv run python -m pipeline build --refresh   # downloads prices again
-uv run python -m pipeline build --adjust-rolls --out /some/new/folder   # see "Contract rolls"
 uv run python -m pipeline validate ../data  # check a directory against the contract
 uv run pytest
 ```
@@ -32,12 +31,10 @@ A build is assembled in a temporary folder and only moved into `data/` if it val
 
 ## Known limits
 
-- **Contract rolls.** The futures series follow the front contract and are not adjusted when
-  it changes. The switch shows up as a price move nobody earned, sometimes a very large one
-  (natural gas on 2026-01-29, corn in mid-July of several years). It adds noise to every
-  statistic and can bias average moves. `pipeline/rolls.py` works out the switch days from
-  expiry rules, and `--adjust-rolls` leaves those steps out. It is off by default because the
-  contract defines moves on the prices as quoted; `CONTRACT_NOTES.md` has the comparison.
+- **Contract rolls.** The futures series follow the front contract and jump when it changes.
+  `pipeline/rolls.py` works out the switch days from expiry rules, and those steps are left out
+  of all statistics for energy and agriculture. The days are inferred, not supplied by the data
+  source; Brent's are the least certain. Metals are not adjusted. `prices/` stays as quoted.
 - **Closing times differ.** Markets settle at different hours, so part of a same-day reaction
   can appear as a one-day lead of one asset over another.
 - **Events overlap.** Several Fed changes, conflicts and OPEC cuts fall within 30 trading days

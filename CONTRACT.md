@@ -36,6 +36,14 @@ Each asset has a `return_type` in `meta.json`:
 Every "return" or "move" below uses the asset's own `return_type`. Multi-day moves are
 `(close_end / close_start - 1) * 100` for `pct` and `close_end - close_start` for `diff`.
 
+**Contract switches.** A futures price series follows the nearest contract and jumps when it
+changes to the next one. For energy and agriculture futures, the step into the first close of
+a new contract is left out of daily returns, and multi-day moves compound only the remaining
+steps. This applies to every statistic: correlations, rolling correlations, lead-lag and event
+studies, including `baseline_mean` and `path`. Switch days are inferred from expiry rules.
+Metals are not adjusted, because their switches do not stand out in the data.
+`prices/` stays as quoted, so a move read off a price chart can differ from the statistics.
+
 ## Files
 
 ### `meta.json`

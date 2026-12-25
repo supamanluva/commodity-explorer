@@ -1,4 +1,4 @@
-"""python -m pipeline build [--refresh] [--adjust-rolls] [--out DIR] | validate DIR"""
+"""python -m pipeline build [--refresh] [--out DIR] | validate DIR"""
 import argparse
 import json
 import shutil
@@ -18,7 +18,7 @@ def dump(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False, ensure_ascii=False), encoding="utf-8")
 
 
-def build(refresh: bool, adjust_rolls: bool = False, out: Path = DATA) -> int:
+def build(refresh: bool, out: Path = DATA) -> int:
     # Publishing deletes stale .json files, so only write to a new folder or a previous build.
     if out.exists() and any(f.name != ".gitkeep" for f in out.iterdir()) and not (out / "meta.json").exists():
         print(f"{out} has other files in it; choose an empty folder", file=sys.stderr)
@@ -28,11 +28,9 @@ def build(refresh: bool, adjust_rolls: bool = False, out: Path = DATA) -> int:
     rtypes = {a.symbol: a.return_type for a in ASSETS}
     evs = events.load()
     # Published prices stay as quoted; only the statistics use the adjusted series.
-    basis = {s: rolls.adjust(c, s) if s in rolls.RULES else c for s, c in closes.items()} if adjust_rolls else closes
-    returns = {s: calc.daily_returns(c, rtypes[s]) for s, c in basis.items()}
-    if adjust_rolls:
-        returns = {s: r.mask(rolls.roll_mask(s, r.index)) for s, r in returns.items()}
-    ret = calc.return_frame(returns)
+    basis = {s: rolls.adjust(c, s) if s in rolls.RULES else c for s, c in closes.items()}
+    ret = calc.return_frame({s: calc.daily_returns(c, rtypes[s]).mask(rolls.roll_mask(s, c.index))
+                             for s, c in basis.items()})
 
     # Built beside data/ and moved in once valid, so readers never see a partial set.
     tmp = Path(tempfile.mkdtemp(prefix=".build-", dir=DATA.parent / "backend"))
@@ -79,7 +77,12 @@ def build(refresh: bool, adjust_rolls: bool = False, out: Path = DATA) -> int:
 
 
 def source(a) -> str:
-    kind = "front-month futures, not roll-adjusted" if a.ticker.endswith("=F") else "index level"
+    if a.symbol in rolls.RULES:
+        kind = "front-month futures; prices as quoted, contract switches left out of statistics"
+    elif a.ticker.endswith("=F"):
+        kind = "front-month futures, not adjusted for contract switches"
+    else:
+        kind = "index level"
     return f"Yahoo Finance {a.ticker} ({kind})"
 
 
@@ -99,14 +102,12 @@ def main() -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="compute everything and write ../data")
     b.add_argument("--refresh", action="store_true", help="download prices again instead of using the cache")
-    b.add_argument("--adjust-rolls", action="store_true",
-                   help="leave futures contract switches out of the statistics (not in the current contract)")
     b.add_argument("--out", type=Path, default=DATA, help="write somewhere other than ../data")
     v = sub.add_parser("validate", help="check a directory against CONTRACT.md")
     v.add_argument("dir", type=Path)
     args = p.parse_args()
     if args.cmd == "build":
-        return build(args.refresh, args.adjust_rolls, args.out)
+        return build(args.refresh, args.out)
     problems = validate(args.dir)
     print(*(problems or ["valid"]), sep="\n")
     return 1 if problems else 0
