@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ChoiceGroup, EmptyState, ErrorState, LoadingState, PageHeader, Panel, SelectField } from '../components/UI';
 import { getShock } from '../data';
-import { assetBySymbol, formatPercent, formatSigned, moveUnit } from '../format';
+import { assetBySymbol, formatMove, formatPercent, moveUnit } from '../format';
 import { useAsync } from '../hooks';
 import type { Asset, Meta, ShockResponse, ShockStat } from '../types';
 
@@ -11,8 +11,8 @@ type StatsByAsset = Record<string, ShockStat | undefined>;
 
 const sizeLabel = (id: string): string => id === 'rare' ? 'Rare (top 1%)' : `${id}%`;
 
-function valueWithUnit(value: number | null | undefined, unit: string): string {
-  return value == null ? '—' : `${formatSigned(value)}${unit}`;
+function valueWithUnit(value: number | null | undefined, asset: Asset): string {
+  return formatMove(value, asset);
 }
 
 function StatTable({ assets, stats, ariaLabel }: {
@@ -37,12 +37,11 @@ function StatTable({ assets, stats, ariaLabel }: {
         <tbody>
           {assets.map((asset) => {
             const stat = stats[asset.symbol];
-            const unit = moveUnit(asset);
             return (
               <tr key={asset.symbol} className={!stat ? 'unavailable-row' : ''}>
                 <th>{asset.symbol}<span className="asset-name-cell">{asset.name}</span></th>
-                <td className="numeric">{valueWithUnit(stat?.mean, unit)}</td>
-                <td className="numeric">{valueWithUnit(stat?.baseline_mean, unit)}</td>
+                <td className="numeric">{valueWithUnit(stat?.mean, asset)}</td>
+                <td className="numeric">{valueWithUnit(stat?.baseline_mean, asset)}</td>
                 <td className="numeric">{stat?.share_up == null ? '—' : formatPercent(stat.share_up)}</td>
                 <td className="numeric">{stat?.baseline_share_up == null ? '—' : formatPercent(stat.baseline_share_up)}</td>
                 <td className="numeric">{stat?.p_value == null ? '—' : stat.p_value.toFixed(4)}</td>
@@ -191,7 +190,7 @@ function BigMovesContent({ meta, selectedAsset }: { meta: Meta; selectedAsset: s
                                     <span className="missing-cases" title="Asset omitted: fewer than 10 responses">Not enough cases</span>
                                   ) : !result ? <span className="missing-cases">Fewer than 5 cases</span> : (
                                     <div className="period-value">
-                                      <strong>{valueWithUnit(result.mean, moveUnit(asset))}</strong>
+                                      <strong>{valueWithUnit(result.mean, asset)}</strong>
                                       <small>{result.share_up == null ? 'Up —' : `Up ${formatPercent(result.share_up)}`} · n = {result.n}</small>
                                     </div>
                                   )}

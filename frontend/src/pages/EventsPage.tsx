@@ -4,7 +4,7 @@ import { Chart } from '../components/Chart';
 import { ChoiceGroup, EmptyState, ErrorState, LoadingState, PageHeader, Panel, SelectField } from '../components/UI';
 import { baseChartOption, categoryAxis, chartPalette, tooltipOption, valueAxis } from '../chartOptions';
 import { getEventStudies } from '../data';
-import { formatPercent, formatSigned, moveUnit } from '../format';
+import { formatMove, formatPercent } from '../format';
 import { useAsync } from '../hooks';
 import { useTheme } from '../theme';
 import type { Meta } from '../types';
@@ -36,7 +36,7 @@ export function EventsPage({ meta }: { meta: Meta }) {
           if (!items.length) return '';
           const asset = assets[items[0].dataIndex];
           const result = study.assets[asset.symbol].horizons[horizon];
-          return `<strong>${asset.symbol} · ${horizon} trading days</strong><br/>${items.map((item) => `${item.seriesName}: ${formatSigned(item.value)}${moveUnit(asset)}`).join('<br/>')}<br/>Share up: ${formatPercent(result.share_up)}<br/>n = ${result.n}${result.n < 10 ? ' · small sample' : ''}`;
+          return `<strong>${asset.symbol} · ${horizon} trading days</strong><br/>Average: ${formatMove(result.mean, asset)}<br/>Median: ${formatMove(result.median, asset)}<br/>Baseline: ${formatMove(result.baseline_mean, asset)}<br/>Share up: ${formatPercent(result.share_up)}<br/>n = ${result.n}${result.n < 10 ? ' · small sample' : ''}`;
         },
       },
       xAxis: categoryAxis(theme, assets.map((asset) => {
@@ -76,7 +76,7 @@ export function EventsPage({ meta }: { meta: Meta }) {
         trigger: 'axis',
         formatter: (params: unknown) => {
           const first = (params as { data: [number, number] }[])[0];
-          return first ? `Offset ${first.data[0]} trading days<br/><strong>Average move: ${formatSigned(first.data[1])}${moveUnit(selectedInfo)}</strong>` : '';
+          return first ? `Offset ${first.data[0]} trading days<br/><strong>Average move: ${formatMove(first.data[1], selectedInfo)}</strong>` : '';
         },
       },
       xAxis: {
@@ -103,7 +103,7 @@ export function EventsPage({ meta }: { meta: Meta }) {
         markLine: {
           silent: true,
           symbol: 'none',
-          label: { show: true, color: colors.muted, formatter: '{b}' },
+          label: { show: false },
           data: [
             { name: 'Event reference', xAxis: 0, lineStyle: { color: colors.second, type: 'dashed' } },
             { name: 'No move', yAxis: 0, lineStyle: { color: colors.axis, type: 'solid', opacity: 0.6 } },
@@ -175,7 +175,15 @@ export function EventsPage({ meta }: { meta: Meta }) {
               />
             }
           >
-            {pathOption ? <Chart key={`${eventType}-${selectedAsset}`} option={pathOption} ariaLabel={`Average event path for ${selectedAsset}`} /> : <EmptyState title={`${selectedAsset} is not in this study`}>The asset has data for fewer than five events, so its event study is omitted.</EmptyState>}
+            {pathOption ? (
+              <>
+                <div className="path-legend" aria-label="Event path reference lines">
+                  <span><i className="line-swatch dashed" aria-hidden="true" />Event reference</span>
+                  <span><i className="line-swatch solid" aria-hidden="true" />No move</span>
+                </div>
+                <Chart key={`${eventType}-${selectedAsset}`} option={pathOption} ariaLabel={`Average event path for ${selectedAsset}`} />
+              </>
+            ) : <EmptyState title={`${selectedAsset} is not in this study`}>The asset has data for fewer than five events, so its event study is omitted.</EmptyState>}
           </Panel>
 
           <Panel
@@ -189,6 +197,7 @@ export function EventsPage({ meta }: { meta: Meta }) {
                     <th>Asset</th>
                     <th>Horizon</th>
                     <th className="numeric">Average move</th>
+                    <th className="numeric">Median</th>
                     <th className="numeric">Baseline mean</th>
                     <th className="numeric">Share up</th>
                     <th className="numeric">n</th>
@@ -201,8 +210,9 @@ export function EventsPage({ meta }: { meta: Meta }) {
                       <tr key={`${asset.symbol}-${days}`} className={!result ? 'unavailable-row' : ''}>
                         <th>{asset.symbol}<span className="asset-name-cell">{asset.name}</span></th>
                         <td>{days} {days === 1 ? 'day' : 'days'}</td>
-                        <td className="numeric">{result ? `${formatSigned(result.mean)}${moveUnit(asset)}` : '—'}</td>
-                        <td className="numeric">{result ? `${formatSigned(result.baseline_mean)}${moveUnit(asset)}` : '—'}</td>
+                        <td className="numeric">{result ? formatMove(result.mean, asset) : '—'}</td>
+                        <td className="numeric">{result ? formatMove(result.median, asset) : '—'}</td>
+                        <td className="numeric">{result ? formatMove(result.baseline_mean, asset) : '—'}</td>
                         <td className="numeric">{result ? formatPercent(result.share_up) : '—'}</td>
                         <td className="numeric">
                           {result ? <span className={result.n < 10 ? 'small-sample' : ''}>{result.n}{result.n < 10 && <small>Small sample</small>}</span> : <span title="Asset omitted from this event type">—</span>}

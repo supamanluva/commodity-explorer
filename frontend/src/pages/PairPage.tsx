@@ -5,12 +5,12 @@ import { Chart } from '../components/Chart';
 import { ChoiceGroup, EmptyState, ErrorState, LoadingState, PageHeader, Panel, SelectField } from '../components/UI';
 import { baseChartOption, chartPalette, timeZoom, tooltipOption, valueAxis } from '../chartOptions';
 import { getEvents, getLeadLag, getPrice, getRolling } from '../data';
-import { assetBySymbol, formatCorrelation, formatNumber } from '../format';
+import { assetBySymbol, assetDigits, formatCorrelation, formatNumber } from '../format';
 import { useAsync } from '../hooks';
 import { useTheme } from '../theme';
 import type { Events, LeadLag, LeadLagStat, MarketEvent, Meta, PriceSeries, RollingSeries } from '../types';
 
-const eventColors = ['#b46a21', '#3479a6', '#a64b62', '#53846c', '#8064a2', '#9b772f'];
+const eventColors = ['#b46a21', '#3479a6', '#a64b62', '#53846c', '#8064a2', '#8a8f2a', '#c23b3b', '#2b9aa0', '#5d54a4'];
 
 type PairData = [RollingSeries, PriceSeries, PriceSeries, LeadLag, Events];
 
@@ -50,9 +50,7 @@ export function PairPage({ meta }: { meta: Meta }) {
     ]);
   }, [meta, assetA, assetB, valid]);
   const [window, setWindow] = useState(String(meta.windows[0] ?? ''));
-  const [selectedTypes, setSelectedTypes] = useState<Set<string>>(
-    () => new Set(meta.event_types.map((type) => type.id)),
-  );
+  const [selectedTypes, setSelectedTypes] = useState<Set<string>>(() => new Set());
   const [rollingReset, setRollingReset] = useState(0);
   const [priceReset, setPriceReset] = useState(0);
   const { theme } = useTheme();
@@ -117,10 +115,21 @@ export function PairPage({ meta }: { meta: Meta }) {
     const colors = chartPalette(theme);
     const assetInfoA = assetBySymbol(meta, assetA);
     const assetInfoB = assetBySymbol(meta, assetB);
-    const indexed = (price: PriceSeries) => {
-      const base = price.close[0];
-      return price.dates.map((date, index) => [date, (price.close[index] / base) * 100, price.close[index]]);
-    };
+    const pricesByDateA = new Map(priceA.dates.map((date, index) => [date, priceA.close[index]]));
+    const pricesByDateB = new Map(priceB.dates.map((date, index) => [date, priceB.close[index]]));
+    const sharedDates = priceA.dates.filter((date) => pricesByDateB.has(date));
+    if (!sharedDates.length) return null;
+    const firstSharedDate = sharedDates[0];
+    const baseA = pricesByDateA.get(firstSharedDate)!;
+    const baseB = pricesByDateB.get(firstSharedDate)!;
+    const indexedA = sharedDates.map((date) => {
+      const close = pricesByDateA.get(date)!;
+      return [date, (close / baseA) * 100, close];
+    });
+    const indexedB = sharedDates.map((date) => {
+      const close = pricesByDateB.get(date)!;
+      return [date, (close / baseB) * 100, close];
+    });
     return {
       ...baseChartOption(theme),
       grid: { left: 62, right: 24, top: 50, bottom: 82 },
@@ -133,7 +142,7 @@ export function PairPage({ meta }: { meta: Meta }) {
           if (!items.length) return '';
           return `${items[0].data[0]}${items.map((item) => {
             const info = item.seriesName === assetA ? assetInfoA : assetInfoB;
-            return `<br/><strong>${item.seriesName}</strong>: ${formatNumber(item.data[1])} indexed<br/><span style="opacity:.7">Close ${formatNumber(item.data[2], 4)} ${info?.unit ?? ''}</span>`;
+            return `<br/><strong>${item.seriesName}</strong>: ${formatNumber(item.data[1])} indexed<br/><span style="opacity:.7">Close ${formatNumber(item.data[2], info && assetDigits(info) === 3 ? 3 : 4)} ${info?.unit ?? ''}</span>`;
           }).join('')}`;
         },
       },
@@ -143,7 +152,7 @@ export function PairPage({ meta }: { meta: Meta }) {
         axisLabel: { color: colors.muted, hideOverlap: true },
         splitLine: { show: false },
       },
-      yAxis: valueAxis(theme, 'Index (first close = 100)'),
+      yAxis: valueAxis(theme, 'Index (shared start = 100)'),
       dataZoom: timeZoom(),
       series: [
         {
@@ -151,7 +160,7 @@ export function PairPage({ meta }: { meta: Meta }) {
           type: 'line',
           showSymbol: false,
           connectNulls: false,
-          data: indexed(priceA),
+          data: indexedA,
           lineStyle: { color: colors.accent, width: 2 },
           itemStyle: { color: colors.accent },
           markLine: {
@@ -167,7 +176,7 @@ export function PairPage({ meta }: { meta: Meta }) {
           type: 'line',
           showSymbol: false,
           connectNulls: false,
-          data: indexed(priceB),
+          data: indexedB,
           lineStyle: { color: colors.second, width: 2 },
           itemStyle: { color: colors.second },
         },
@@ -250,7 +259,7 @@ export function PairPage({ meta }: { meta: Meta }) {
 
           <Panel
             title="Indexed price history"
-            description="Each series starts at 100 at its first available close. Prices stay as quoted, so futures switch-day jumps can appear here even when excluded from correlations and other return statistics."
+            description="Both series start at 100 on the first date where both have a closing price. Prices stay as quoted, so futures switch-day jumps can appear here even when excluded from correlations and other return statistics."
             action={<button type="button" className="text-button" onClick={() => setPriceReset((value) => value + 1)}>Reset zoom</button>}
           >
             {priceOption ? (

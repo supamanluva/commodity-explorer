@@ -131,7 +131,7 @@ export function OverviewPage({ meta }: { meta: Meta }) {
 
       <Panel
         title="Return correlation matrix"
-        description={matrix ? `${matrix.start} to ${matrix.end} · Empty cells have fewer than 30 overlapping observations.` : undefined}
+        description={matrix ? `${window === 'full' ? 'All available history (start dates vary by asset)' : `${matrix.start} to ${matrix.end}`} · Empty cells have fewer than 30 overlapping observations.` : undefined}
         action={
           <ChoiceGroup
             label="Correlation period"
