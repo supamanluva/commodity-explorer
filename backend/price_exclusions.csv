@@ -1,0 +1,4 @@
+symbol,date,reason
+WTI,2020-04-20,Real settlement of -37.63 on the expiring May contract; a percent change through a negative price is meaningless
+SOYBEAN,2008-09-12,Expiring contract closed at 1490 against a day high of 1379 and reverted the next day
+SUGAR,2000-04-28,Zero volume on contract expiry; closed 5.16 between 6.18 and 6.53

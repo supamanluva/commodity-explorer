@@ -1,0 +1,16 @@
+[project]
+name = "commodity-pipeline"
+version = "0.1.0"
+description = "Builds the data files described in ../CONTRACT.md"
+requires-python = ">=3.12"
+dependencies = ["numpy", "pandas", "scipy", "yfinance"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
