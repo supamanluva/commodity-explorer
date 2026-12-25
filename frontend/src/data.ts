@@ -6,6 +6,7 @@ import type {
   Meta,
   PriceSeries,
   RollingSeries,
+  ShockFile,
 } from './types';
 
 const dataBase = (import.meta.env.VITE_DATA_BASE || '/data').replace(/\/+$/, '');
@@ -69,4 +70,8 @@ export function canonicalPair(meta: Meta, first: string, second: string): [strin
 export function getRolling(meta: Meta, first: string, second: string): Promise<RollingSeries> {
   const [a, b] = canonicalPair(meta, first, second);
   return fetchJson<RollingSeries>(`rolling/${a}__${b}.json`);
+}
+
+export function getShock(symbol: string): Promise<ShockFile> {
+  return fetchJson<ShockFile>(`shocks/${symbol}.json`);
 }

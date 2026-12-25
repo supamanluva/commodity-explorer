@@ -109,3 +109,44 @@ export interface EventTypeStudy {
 export interface EventStudies {
   types: Record<string, EventTypeStudy>;
 }
+
+export interface ShockStat {
+  mean: number | null;
+  median: number | null;
+  share_up: number | null;
+  n: number;
+  p_value: number | null;
+  baseline_mean: number | null;
+  baseline_share_up: number | null;
+}
+
+export interface ShockPeriodStat {
+  mean: number | null;
+  share_up: number | null;
+  n: number;
+}
+
+export interface ShockResponse {
+  same_day: ShockStat;
+  by_period: (ShockPeriodStat | null)[];
+  after: Record<string, ShockStat>;
+}
+
+export interface ShockDirectionData {
+  threshold: number;
+  n: number;
+  dates: string[];
+  responses: Record<string, ShockResponse>;
+}
+
+export interface ShockLevel {
+  id: string;
+  up: ShockDirectionData | null;
+  down: ShockDirectionData | null;
+}
+
+export interface ShockFile {
+  symbol: string;
+  periods: string[];
+  levels: ShockLevel[];
+}

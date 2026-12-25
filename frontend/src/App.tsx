@@ -9,6 +9,7 @@ import { OverviewPage } from './pages/OverviewPage';
 import { PairPage } from './pages/PairPage';
 import { LeadLagPage } from './pages/LeadLagPage';
 import { EventsPage } from './pages/EventsPage';
+import { BigMovesPage } from './pages/BigMovesPage';
 import { AboutPage } from './pages/AboutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -23,6 +24,7 @@ function AppShell({ meta }: { meta: Meta }) {
     { to: defaultPair, label: 'Pair view', match: '/pair/' },
     { to: '/lead-lag', label: 'Lead-lag' },
     { to: '/events', label: 'Event studies' },
+    { to: '/big-moves', label: 'Big moves', match: '/big-moves' },
     { to: '/about', label: 'About' },
   ];
 
@@ -79,6 +81,8 @@ function AppShell({ meta }: { meta: Meta }) {
           <Route path="/pair/:assetA/:assetB" element={<PairPage meta={meta} />} />
           <Route path="/lead-lag" element={<LeadLagPage meta={meta} />} />
           <Route path="/events" element={<EventsPage meta={meta} />} />
+          <Route path="/big-moves" element={<BigMovesPage meta={meta} />} />
+          <Route path="/big-moves/:symbol" element={<BigMovesPage meta={meta} />} />
           <Route path="/about" element={<AboutPage meta={meta} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

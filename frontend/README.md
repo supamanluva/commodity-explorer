@@ -24,7 +24,7 @@ npm run preview
 
 The build runs TypeScript checking, writes the static site to `dist/`, and copies the selected dataset to `dist/data`. The preview also runs on port 5173.
 
-Deploy the complete contents of `dist/` to a static host. Configure the host to serve `index.html` for application routes such as `/pair/GOLD/SILVER`, `/lead-lag`, `/events`, and `/about`.
+Deploy the complete contents of `dist/` to a static host. Configure the host to serve `index.html` for application routes such as `/pair/GOLD/SILVER`, `/lead-lag`, `/events`, `/big-moves/GOLD`, and `/about`.
 
 ## Data request base
 
@@ -34,4 +34,4 @@ Data requests default to `/data`. Set `VITE_DATA_BASE` at build time to use anot
 VITE_DATA_BASE=/explorer/data npm run build
 ```
 
-A non-`/data` base expects the data files to be hosted at that path by an external static server; the Vite dev and preview data middleware serves `/data` only. The development/build-time directory selection remains `../data` or `../contract/examples` as described above. The interface derives assets, categories, windows, lags, horizons, and event types from `meta.json`; rolling-pair and price files load only when their pair is opened.
+A non-`/data` base expects the data files to be hosted at that path by an external static server; the Vite dev and preview data middleware serves `/data` only. The development/build-time directory selection remains `../data` or `../contract/examples` as described above. The interface derives assets, categories, windows, lags, horizons, and event types from `meta.json`; rolling-pair and price files load only when their pair is opened, and each shock file loads only when its asset is selected.
