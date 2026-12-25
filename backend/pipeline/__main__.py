@@ -1,4 +1,4 @@
-"""python -m pipeline build [--refresh] [--out DIR] | validate DIR"""
+"""python -m pipeline build [--refresh] [--out DIR] | events | validate DIR"""
 import argparse
 import json
 import shutil
@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
 
-from . import calc, events, prices, rolls
+from . import calc, event_rules, events, prices, rolls
 from .config import (ASSETS, CATEGORIES, DATA, EVENT_TYPES, HORIZONS, LAGS, PATH_FROM, PATH_TO, WINDOWS)
 from .validate import validate
 
@@ -103,11 +103,15 @@ def main() -> int:
     b = sub.add_parser("build", help="compute everything and write ../data")
     b.add_argument("--refresh", action="store_true", help="download prices again instead of using the cache")
     b.add_argument("--out", type=Path, default=DATA, help="write somewhere other than ../data")
+    sub.add_parser("events", help="download the rule-based event lists again")
     v = sub.add_parser("validate", help="check a directory against CONTRACT.md")
     v.add_argument("dir", type=Path)
     args = p.parse_args()
     if args.cmd == "build":
         return build(args.refresh, args.out)
+    if args.cmd == "events":
+        event_rules.refresh()
+        return 0
     problems = validate(args.dir)
     print(*(problems or ["valid"]), sep="\n")
     return 1 if problems else 0

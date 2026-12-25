@@ -1,0 +1,16 @@
+type,date,label,source
+crash,2000-04-14,S&P 500 falls 5.8% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2001-03-12,S&P 500 falls 4.3% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2001-09-17,S&P 500 falls 4.9% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2002-09-03,S&P 500 falls 4.2% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2008-09-15,S&P 500 falls 4.7% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2009-01-20,S&P 500 falls 5.3% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2009-04-20,S&P 500 falls 4.3% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2011-08-04,S&P 500 falls 4.8% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2018-02-05,S&P 500 falls 4.1% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2020-02-27,S&P 500 falls 4.4% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2020-06-11,S&P 500 falls 5.9% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2022-05-18,S&P 500 falls 4.0% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2022-09-13,S&P 500 falls 4.3% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2025-04-03,S&P 500 falls 4.8% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/
+crash,2026-11-05,S&P 500 falls 4.4% in a day,https://finance.yahoo.com/quote/%5EGSPC/history/

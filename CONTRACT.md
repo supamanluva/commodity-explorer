@@ -89,7 +89,8 @@ so in `backend/CONTRACT_NOTES.md`): `GOLD`, `SILVER`, `PLATINUM`, `PALLADIUM`, `
 
 Categories: `precious_metals`, `industrial_metals`, `energy`, `agriculture`, `macro`.
 
-Planned event types: `fed_hike`, `fed_cut`, `conflict`, `opec_cut`.
+Event types: `fed_hike`, `fed_cut`, `conflict`, `opec_cut`, `crash`, `cpi_hot`, `cpi_cool`,
+`china_easing`, `china_tightening`. More may be added; always read the list from `meta.json`.
 
 ### `prices/{SYMBOL}.json`
 

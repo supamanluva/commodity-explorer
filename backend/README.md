@@ -6,6 +6,7 @@ Downloads daily prices, computes the statistics in `../CONTRACT.md`, writes `../
 cd backend
 uv run python -m pipeline build             # uses cached downloads if present
 uv run python -m pipeline build --refresh   # downloads prices again
+uv run python -m pipeline events            # updates the crash, inflation and China lists
 uv run python -m pipeline validate ../data  # check a directory against the contract
 uv run pytest
 ```
@@ -50,3 +51,13 @@ shipping halt (3 March) and the naval blockades (13 April, 14 July). The US stri
 Island (7 April) is left out because a ceasefire was announced the same day. The 2026 dates rest on one
 Wikipedia article about a recent war and may be revised. OPEC extensions of existing cuts and
 the 100 kb/d cut of September 2022 are not included.
+
+Crash, inflation and China events follow fixed rules in `pipeline/event_rules.py`:
+
+- **Crash:** the S&P 500 falls 4% or more in a day, first such fall in over 30 trading days.
+- **US inflation:** the published monthly CPI change differs by 0.1 points or more from the
+  Cleveland Fed's last nowcast before it. This is a model forecast, not the market consensus, and
+  exists only since 2013. The report after the unpublished October 2025 figure is skipped.
+- **China:** the central bank announces a change in reserve requirements or benchmark rates; steps
+  within 7 days are merged. Dates come from Eastmoney's table. September 2024 is moved to the 24th,
+  when it was announced. Fiscal packages, such as November 2008, and other tools are not included.

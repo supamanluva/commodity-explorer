@@ -1,0 +1,76 @@
+type,date,label,source
+china_tightening,2004-10-28,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2006-04-27,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2006-08-18,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2007-01-05,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2007-02-16,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2007-03-17,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2007-04-05,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2007-04-29,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2007-05-18,China raises benchmark rates and reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2007-07-20,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2007-07-30,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2007-08-21,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2007-09-06,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2007-09-14,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2007-10-13,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2007-11-10,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2007-12-08,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2007-12-20,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2008-01-16,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2008-03-18,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2008-04-16,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2008-05-12,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2008-06-07,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2008-09-15,China cuts benchmark rates and reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2008-10-08,China cuts benchmark rates and reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2008-10-29,China cuts benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_easing,2008-11-26,China cuts benchmark rates and reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2008-12-22,China cuts benchmark rates and reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2010-01-12,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2010-02-12,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2010-05-02,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2010-10-19,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2010-11-10,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2010-11-19,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2010-12-10,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2010-12-25,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2011-01-14,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2011-02-08,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2011-02-18,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2011-03-18,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2011-04-05,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_tightening,2011-04-17,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2011-05-12,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2011-06-14,China raises reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_tightening,2011-07-06,China raises benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_easing,2011-11-30,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2012-02-18,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2012-05-12,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2012-06-07,China cuts benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_easing,2012-07-05,China cuts benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_easing,2014-11-21,China cuts benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_easing,2015-02-04,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2015-02-28,China cuts benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_easing,2015-04-19,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2015-05-10,China cuts benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_easing,2015-06-27,China cuts benchmark rates,https://data.eastmoney.com/cjsj/yhll.html
+china_easing,2015-08-25,China cuts benchmark rates and reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2015-10-23,China cuts benchmark rates and reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2016-02-29,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2018-04-17,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2018-06-24,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2018-10-07,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2019-01-04,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2019-09-06,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2020-01-01,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2020-04-03,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2021-07-09,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2021-12-06,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2022-04-15,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2022-11-25,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2023-03-17,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2023-09-14,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2024-01-24,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
+china_easing,2024-09-24,China cuts reserve ratio,https://en.people.cn/n3/2024/0924/c90000-20222465.html
+china_easing,2025-05-07,China cuts reserve ratio,https://data.eastmoney.com/cjsj/ckzbj.html
